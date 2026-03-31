@@ -1,6 +1,6 @@
 *******************************************************************************
-* This file creates results for multipliers of output in the normal period
-* and the ZLB period
+* This file creates results for multipliers of output in the Q4-Q1 period
+* and the Q2-Q3 period
 * It also computes the difference of the multipliers
 *******************************************************************************
 
@@ -62,8 +62,8 @@ keep yq recess unemp index year quarter dlnF0pgdp dlnpgdp dlnF0RGDP ///
  dln`varname1'percap dlnrcons2percap  dlnrinvpercap
 
 
-gen index_norm=1 if yq>=1980 & yq  <1995.75
-gen index_zlb=1 if yq>=1995.75 & yq<=2014.25
+gen index_norm=1 if inlist(quarter, 4, 1)
+gen index_zlb=1 if inlist(quarter, 2, 3)
 gen index_all=1 if index_norm~=. | index_zlb~=.
 
 replace unemp=unemp/100
@@ -487,7 +487,6 @@ export excel horizon p_diff b_zlb* se_zlb b_nozlb* se_nozlb using "`dir10'result
  
  
  
-
 
 
 

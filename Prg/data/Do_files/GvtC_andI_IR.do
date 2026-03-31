@@ -57,8 +57,8 @@ keep yq recess unemp index year quarter dlnF0rgvt lnrgvt2percap_new_sa dlnrgvt2p
  dlnrgvt2percap dlnrcons2percap  dlnrinvpercap
 
 
-gen index_norm=1 if yq>=1980 & yq  <1995.75
-gen index_zlb=1 if yq>=1995.75 & yq<=2014.25
+gen index_norm=1 if inlist(quarter, 4, 1)
+gen index_zlb=1 if inlist(quarter, 2, 3)
 gen index_all=1 if index_norm~=. | index_zlb~=.
 
 drop if yq<1980
@@ -180,4 +180,3 @@ restore, preserve
 }
 
 }
-
